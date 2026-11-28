@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd818668a4e21c4c9dc029b05f64e66, type: 3}
+  m_Name: Marksman
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterClassData
+  className: Class
+  bodyColor: {r: 0, g: 1, b: 0, a: 1}
+  maxHealth: 90
+  armor: 15
+  dodgeChance: 0.1
+  walkSpeed: 6
+  sprintSpeed: 10
+  bonusCritChance: 0.5
+  maxStamina: 130
+  staminaRegen: 20
+  maxMana: 60
+  manaRegen: 3
+  healthRegen: 1
+  healthRegenDelay: 5
+  startingWeapon: {fileID: 11400000, guid: 7b955454c6849324e996dc5131c9a747, type: 2}
+  defaultMultiplier: 0.5
+  proficiencies:
+  - weapon: 3
+    damageMultiplier: 1.3
+  - weapon: 4
+    damageMultiplier: 1.3
+  - weapon: 5
+    damageMultiplier: 1.3

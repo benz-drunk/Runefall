@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46e3da21d59c9b34c9f71f704d88d786, type: 3}
+  m_Name: Venom Sling
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponData
+  weaponName: Weapon
+  type: 5
+  style: 1
+  damage: 6
+  attackCooldown: 0.35
+  damageVariance: 0.2
+  critChance: 0.08
+  critMultiplier: 1.75
+  element: 4
+  statusChance: 0.35
+  statusDamagePerSecond: 4
+  statusDuration: 5
+  meleeRange: 2.5
+  meleeArc: 100
+  projectilePrefab: {fileID: 9140696159338799392, guid: b709d0b9b4166474bbd4a69e4148c94d, type: 3}
+  projectileSpeed: 18
+  projectileLifetime: 2

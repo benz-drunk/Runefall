@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdd818668a4e21c4c9dc029b05f64e66, type: 3}
+  m_Name: Mage
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterClassData
+  className: Class
+  bodyColor: {r: 0, g: 0, b: 1, a: 1}
+  maxHealth: 70
+  armor: 5
+  dodgeChance: 0.05
+  walkSpeed: 5
+  sprintSpeed: 9
+  bonusCritChance: 0
+  maxStamina: 90
+  staminaRegen: 15
+  maxMana: 120
+  manaRegen: 8
+  healthRegen: 0.5
+  healthRegenDelay: 5
+  startingWeapon: {fileID: 11400000, guid: f415c0820cf9d3a4da5efa63a8588638, type: 2}
+  defaultMultiplier: 0.5
+  proficiencies:
+  - weapon: 6
+    damageMultiplier: 1.4
