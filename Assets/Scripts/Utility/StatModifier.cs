@@ -9,7 +9,8 @@ public enum StatType
     MoveSpeedPercent,   // 0.1 = +10% movement speed
     DamagePercent,      // 0.1 = +10% weapon damage
     MaxMana,            // flat amount
-    MaxStamina          // flat amount
+    MaxStamina,         // flat amount
+    LifeSteal           // fraction of damage dealt returned as health, 0.05 = 5%
 }
 
 [System.Serializable]

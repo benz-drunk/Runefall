@@ -3,8 +3,15 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+    public const float MaxLifeSteal = 0.5f;
+
     CharacterClassData classData;
-    readonly List<StatModifier> modifiers = new List<StatModifier>();
+
+    // Bonuses from what you are holding. Replaced whenever you swap weapons.
+    readonly List<StatModifier> equipmentModifiers = new List<StatModifier>();
+
+    // Bonuses that stay (shop upgrades, level-up picks). Never wiped by swapping weapons.
+    readonly List<StatModifier> permanentModifiers = new List<StatModifier>();
 
     Health health;
     PlayerMovement movement;
@@ -15,6 +22,7 @@ public class PlayerStats : MonoBehaviour
     public float CritBonus { get; private set; }
     public float DamageMultiplier { get; private set; } = 1f;
     public float ElementalPower { get; private set; } = 1f;
+    public float LifeSteal { get; private set; }
 
     void Awake()
     {
@@ -39,18 +47,50 @@ public class PlayerStats : MonoBehaviour
     // Changing equipment keeps your current health, mana and stamina as the same fraction
     public void SetModifiers(List<StatModifier> newModifiers)
     {
-        modifiers.Clear();
-        if (newModifiers != null) modifiers.AddRange(newModifiers);
+        equipmentModifiers.Clear();
+        if (newModifiers != null) equipmentModifiers.AddRange(newModifiers);
         Recalculate(false);
+    }
+
+    // For shop upgrades and level-up picks
+    public void AddPermanentModifier(StatModifier modifier)
+    {
+        if (modifier == null) return;
+        permanentModifiers.Add(modifier);
+        Recalculate(false);
+    }
+
+    public void ClearPermanentModifiers()
+    {
+        permanentModifiers.Clear();
+        Recalculate(false);
+    }
+
+    // Called whenever one of your hits lands. Heals you by your lifesteal share.
+    public void OnDamageDealt(float damageDealt)
+    {
+        if (LifeSteal <= 0f || damageDealt <= 0f) return;
+        if (health == null || health.IsDead) return;
+
+        float healed = damageDealt * LifeSteal;
+        health.Heal(healed);
+        Debug.Log("Lifesteal healed " + healed.ToString("0.0"));
     }
 
     float Sum(StatType stat)
     {
         float total = 0f;
-        foreach (StatModifier m in modifiers)
+
+        foreach (StatModifier m in equipmentModifiers)
         {
             if (m.stat == stat) total += m.value;
         }
+
+        foreach (StatModifier m in permanentModifiers)
+        {
+            if (m.stat == stat) total += m.value;
+        }
+
         return total;
     }
 
@@ -106,5 +146,6 @@ public class PlayerStats : MonoBehaviour
         CritBonus = classData.bonusCritChance + Sum(StatType.CritChance);
         DamageMultiplier = 1f + Sum(StatType.DamagePercent);
         ElementalPower = classData.elementalPower;
+        LifeSteal = Mathf.Clamp(Sum(StatType.LifeSteal), 0f, MaxLifeSteal);
     }
 }

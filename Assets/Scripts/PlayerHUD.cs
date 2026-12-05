@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class PlayerHUD : MonoBehaviour
 {
+    // Turned off by the menu script when the player dies
+    [HideInInspector] public bool visible = true;
+
     Health health;
     Mana mana;
     Stamina stamina;
@@ -21,6 +24,7 @@ public class PlayerHUD : MonoBehaviour
 
     void OnGUI()
     {
+        if (!visible) return;
         if (health == null || mana == null || stamina == null) return;
 
         DrawBar(20, 20, health.currentHealth, health.maxHealth, Color.red, "HP");

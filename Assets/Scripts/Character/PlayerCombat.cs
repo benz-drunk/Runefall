@@ -163,7 +163,11 @@ public class PlayerCombat : MonoBehaviour
                 float damage = RollDamage(weapon, baseDamage, out bool isCrit);
                 bool landed = target.TakeDamage(damage, isCrit, element);
 
-                if (landed) attacker.ApplyStatuses(target);
+                if (landed)
+                {
+                    attacker.ApplyStatuses(target);
+                    stats.OnDamageDealt(target.LastDamageTaken);
+                }
 
                 alreadyHit.Add(target);
             }

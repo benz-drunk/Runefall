@@ -25,6 +25,9 @@ public class Health : MonoBehaviour
 
     public bool IsDead { get; private set; }
 
+    // How much health the most recent hit actually removed (used by lifesteal)
+    public float LastDamageTaken { get; private set; }
+
     float lastDamageTime = -999f;
     float invulnerableUntil = -999f;
 
@@ -119,6 +122,8 @@ public class Health : MonoBehaviour
     // canBeAvoided = false skips dodge and roll invulnerability (used by burn and poison ticks).
     public bool TakeDamage(float amount, bool isCrit = false, Element element = Element.Physical, bool canBeAvoided = true)
     {
+        LastDamageTaken = 0f;
+
         if (IsDead) return false;
 
         if (canBeAvoided)
@@ -147,6 +152,9 @@ public class Health : MonoBehaviour
         float armorReduction = element == Element.Physical ? DamageReduction : 0f;
 
         float reduced = Mathf.Max(1f, Mathf.Round(amount * elementMultiplier * (1f - armorReduction)));
+
+        // Only count health that was really there, so overkill doesn't over-heal a lifesteal attacker
+        LastDamageTaken = Mathf.Min(reduced, Mathf.Max(0f, currentHealth));
 
         currentHealth -= reduced;
         lastDamageTime = Time.time;

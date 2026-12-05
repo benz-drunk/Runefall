@@ -8,6 +8,7 @@ public class PlayerProjectile : MonoBehaviour
     bool isCrit;
     Element element = Element.Physical;
     WeaponInstance source;
+    PlayerStats ownerStats;
 
     void Awake()
     {
@@ -22,6 +23,10 @@ public class PlayerProjectile : MonoBehaviour
         isCrit = crit;
         source = sourceWeapon;
         element = source != null ? source.GetElement() : Element.Physical;
+
+        // Find the player's stats so a landed hit can heal them (lifesteal)
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null) ownerStats = player.GetComponent<PlayerStats>();
 
         // Tint the projectile to match its element
         if (element != Element.Physical)
@@ -53,6 +58,7 @@ public class PlayerProjectile : MonoBehaviour
             if (!landed) return;
 
             if (source != null) source.ApplyStatuses(target);
+            if (ownerStats != null) ownerStats.OnDamageDealt(target.LastDamageTaken);
         }
 
         Destroy(gameObject);
